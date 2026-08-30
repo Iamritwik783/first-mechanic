@@ -7,6 +7,7 @@ from pages.invoice_page import invoice_page
 from pages.inventory_page import inventory_page
 from pages.dashboard_page import dashboard_page
 from pages.orders_page import orders_page
+from pages.user_actions_page import user_actions_page
 from pages.backup_restore_page import backup_restore_page
 
 st.set_page_config(
@@ -54,7 +55,7 @@ else:
         st.title(company)
         st.markdown("")
 
-        nav_items = ["Invoice Page", "Orders", "Inventory", "Dashboard", "Backup / Restore"]
+        nav_items = ["Invoice Page", "Orders", "Inventory", "Dashboard", "User Actions", "Backup / Restore"]
         for item in nav_items:
             kind = "primary" if st.session_state.page == item else "secondary"
             if st.button(item, key=f"nav_{item}", width="stretch", type=kind):
@@ -77,6 +78,8 @@ else:
         inventory_page()
     elif st.session_state.page == "Dashboard":
         dashboard_page()
+    elif st.session_state.page == "User Actions":
+        user_actions_page()
     elif st.session_state.page == "Backup / Restore":
         backup_restore_page()
 

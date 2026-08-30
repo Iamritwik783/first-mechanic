@@ -46,6 +46,8 @@ def backup_restore_page():
 
     current_user = st.session_state.get("username", "Unknown")
 
+    st.divider()
+
     for display_name, target_path in SUPPORTED_FILENAME_MAP.items():
         st.subheader(display_name)
 
